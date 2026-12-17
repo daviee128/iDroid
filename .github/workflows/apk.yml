@@ -296,7 +296,10 @@ jobs:
           sudo apt-get install -y -q bison flex glslang-tools
           # Ubuntu's Meson is older than the one Mesa's meson.build asks for.
           python3 -m pip install --user --break-system-packages meson mako packaging pyyaml
-          PATH="$HOME/.local/bin:$PATH" scripts/build-gpu.sh driver
+          curl -L -o /tmp/panvk.zip "https://github.com/FristOneRR/FristOneRR-Panvk-Driver/releases/download/v4.0.0/PanVK-FristOneRR-v4.0.0.zip"
+          mkdir -p /tmp/panvk && unzip -o /tmp/panvk.zip -d /tmp/panvk
+          PANVK="$(find /tmp/panvk -name '*.so' | head -n 1)" PATH="$HOME/.local/bin:$PATH" scripts/build-gpu.sh driver
+
       - uses: actions/cache/save@v6
         if: github.event_name != 'pull_request' && steps.driver.outputs.cache-hit != 'true'
         with:
